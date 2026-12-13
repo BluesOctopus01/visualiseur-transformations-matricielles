@@ -1,0 +1,8 @@
+# Fichiers générés par macOS
+.DS_Store
+
+# Fichiers locaux des éditeurs
+.idea/
+.vscode/
+*.swp
+*.swo
