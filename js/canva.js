@@ -44,10 +44,10 @@ function dessinerRepere(contexte, canvas, pixelsParUnite) {
     const x = origineX + colonne * pixelsParLigne;
     contexte.moveTo(x, 0);
     contexte.lineTo(x, canvas.height);
-    if (colonne % lignesEntreChiffres === 0 && x < canvas.width - 15) {
-      const valeur = colonne * unitesParLigne;
-      contexte.fillText(formaterGraduation(valeur), x + 3, origineY + 15);
-    }
+    if (colonne % lignesEntreChiffres !== 0 || x >= canvas.width - 15) continue;
+
+    const valeur = colonne * unitesParLigne;
+    contexte.fillText(formaterGraduation(valeur), x + 3, origineY + 15);
   }
 
   contexte.textAlign = "right";
@@ -57,10 +57,10 @@ function dessinerRepere(contexte, canvas, pixelsParUnite) {
     const y = origineY - ligne * pixelsParLigne;
     contexte.moveTo(0, y);
     contexte.lineTo(canvas.width, y);
-    if (ligne % lignesEntreChiffres === 0 && y < canvas.height - 14) {
-      const valeur = ligne * unitesParLigne;
-      contexte.fillText(formaterGraduation(valeur), origineX - 6, y + 13);
-    }
+    if (ligne % lignesEntreChiffres !== 0 || y >= canvas.height - 14) continue;
+
+    const valeur = ligne * unitesParLigne;
+    contexte.fillText(formaterGraduation(valeur), origineX - 6, y + 13);
   }
 
   contexte.stroke();
