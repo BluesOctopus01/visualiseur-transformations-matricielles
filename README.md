@@ -1,43 +1,61 @@
 # Visualiseur de transformations matricielles en 2D
 
-Ce projet scolaire, réalisé dans le cadre de mon bachelier, vise à visualiser en temps réel l’effet de transformations matricielles sur un polygone. Le repère cartésien gradué affiche à la fois le polygone original et le résultat des transformations appliquées.
+Ce projet de cours affiche un polygone et le résultat de ses transformations dans le même repère cartésien. Il utilise HTML, CSS, JavaScript et Canvas.
 
-L’application est à réaliser. Ce README décrit son fonctionnement prévu et les résultats attendus pour la démonstration.
+## Lancer l’application
 
-## Technologies
+Depuis la racine du dépôt, lance un serveur local avec Python 3.
 
-- **HTML5 et CSS3** pour la structure et la présentation de l’interface.
-- **JavaScript natif** pour la saisie, l’historique et les calculs matriciels.
-- **Canvas API** pour dessiner les axes gradués et les deux polygones.
+```sh
+python3 -m http.server 8000
+```
 
-Math.js est facultative dans l’énoncé. Les multiplications matrice-vecteur et matrice-matrice seront implémentées en JavaScript. Le code séparera les calculs matriciels, la gestion de l’interface et le rendu Canvas.
+Ouvre ensuite `http://localhost:8000` dans le navigateur.
 
-## Utilisation prévue
+## Utilisation
 
-1. Saisir les coordonnées `(x, y)` d’au moins trois sommets. Les sommets sont reliés dans l’ordre de saisie, puis le dernier est relié au premier. L’énoncé suppose que le polygone est valide.
-2. Sélectionner une transformation et renseigner ses paramètres si nécessaire. Une fois la transformation appliquée, le résultat s’affiche immédiatement à côté du tracé original dans le même repère. Le cadrage s’ajuste pour garder les deux tracés visibles.
-3. Appliquer d’autres transformations pour les composer. L’historique indique leur ordre d’application et leurs paramètres.
-4. Réinitialiser pour retrouver le polygone original et repartir avec un historique vide.
+1. Saisis au moins trois sommets. Le contour suit l’ordre de saisie.
+2. Renseigne le facteur ou le déplacement si nécessaire, puis clique sur une transformation. Elle s’applique immédiatement et rejoint l’historique.
+3. Clique sur d’autres transformations pour les composer. Le repère s’ajuste pour garder les deux formes visibles.
+4. **Revenir à l’original** conserve les sommets et efface les transformations. **Effacer les points** permet de saisir un autre polygone. Ajouter un sommet réinitialise également les transformations.
 
-## Modèle mathématique
+## Structure du projet
 
-Chaque sommet est représenté par un vecteur-colonne homogène `p = [x, y, 1]ᵀ`. Chaque transformation est représentée par une matrice 3 × 3, ce qui permet d’inclure la translation dans les compositions. Les lignes des matrices sont séparées par des points-virgules dans le tableau.
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Formulaire, canvas et boutons. |
+| `css/style.css` | Mise en page et styles. |
+| `js/app.js` | Gère la saisie, les transformations, l’historique et le cadrage. |
+| `js/matrices.js` | Construit les matrices du cours, les multiplie et les applique aux points. |
+| `js/canva.js` | Dessine le repère et les deux polygones. |
 
-| Transformation | Matrice | Coordonnées obtenues |
+## Explication des calculs
+
+| Transformation | Matrice | Point obtenu |
 | --- | --- | --- |
-| Échelle horizontale de facteur `k` | `[k 0 0; 0 1 0; 0 0 1]` | `(kx, y)` |
-| Échelle verticale de facteur `k` | `[1 0 0; 0 k 0; 0 0 1]` | `(x, ky)` |
-| Translation de vecteur `(a, b)` | `[1 0 a; 0 1 b; 0 0 1]` | `(x + a, y + b)` |
-| Symétrie par rapport à l’axe des abscisses | `[1 0 0; 0 -1 0; 0 0 1]` | `(x, -y)` |
-| Symétrie par rapport à l’axe des ordonnées | `[-1 0 0; 0 1 0; 0 0 1]` | `(-x, y)` |
-| Rotation de 90° autour de l’origine | `[0 -1 0; 1 0 0; 0 0 1]` | `(-y, x)` |
-| Rotation de 180° autour de l’origine | `[-1 0 0; 0 -1 0; 0 0 1]` | `(-x, -y)` |
-| Rotation de 270° autour de l’origine | `[0 1 0; -1 0 0; 0 0 1]` | `(y, -x)` |
-| Homothétie de rapport `k` centrée à l’origine | `[k 0 0; 0 k 0; 0 0 1]` | `(kx, ky)` |
+| Échelle X | `[k 0 / 0 1]` | `(kx, y)` |
+| Échelle Y | `[1 0 / 0 k]` | `(x, ky)` |
+| Symétrie autour de X | `[1 0 / 0 −1]` | `(x, −y)` |
+| Symétrie autour de Y | `[−1 0 / 0 1]` | `(−x, y)` |
+| Rotation de 90° | `[0 −1 / 1 0]` | `(−y, x)` |
+| Rotation de 180° | `[−1 0 / 0 −1]` | `(−x, −y)` |
+| Rotation de 270° | `[0 1 / −1 0]` | `(y, −x)` |
+| Homothétie | `[k 0 / 0 k]` | `(kx, ky)` |
+| Translation | `[1 0 a / 0 1 b / 0 0 1]` | `(x + a, y + b)` |
 
-Les rotations sont antihoraires dans le repère cartésien. Lors du dessin, la conversion vers les pixels inverse le sens de l’axe vertical puisque les coordonnées Canvas augmentent vers le bas.
+Le signe `/` sépare les lignes. Les rotations sont antihoraires autour de l’origine. Les matrices 2 × 2 agissent sur la colonne `[x, y]ᵀ`. La translation utilise la colonne homogène `[x, y, 1]ᵀ`. Pour composer une matrice linéaire et une translation, on ajoute une ligne et une colonne à la matrice linéaire, avec un 1 dans le coin inférieur droit.
 
-On part d’une matrice cumulée `M` égale à l’identité. À chaque nouvelle transformation `T`, on calcule `M ← T × M`, puis on applique `M × p` à chaque sommet original. Pour appliquer `T₁` puis `T₂`, la matrice composée est donc `T₂ × T₁`.
+Dans `multiplierMatrices`, les indices `i` et `j` choisissent une case du résultat. La boucle `k` additionne les produits de la ligne `i` et de la colonne `j`. Pour appliquer d’abord `T₁`, puis `T₂`, le programme calcule `T₂ × T₁`. La matrice cumulée est appliquée aux sommets d’origine après chaque clic.
+
+Dans Canvas, les ordonnées augmentent vers le bas. La conversion `centreY − y × échelle` dessine donc les ordonnées positives vers le haut.
+
+### Coût du calcul
+
+Pour deux matrices carrées de taille `d`, on calcule `d²` cases de `d` termes chacune. Le produit coûte `O(d³)` en temps et le résultat occupe `O(d²)` en mémoire. Ici, `d` vaut 2 ou 3, donc chaque produit matriciel a un coût constant. Chaque étape fait un produit de matrices et vérifie que le résultat reste calculable pour chacun des sommets. Cadrer et dessiner les formes demande aussi un parcours de leurs sommets.
+
+### À expliquer à l’oral
+
+Pour `P = (2,1)`, une rotation de 90° donne `(−1,2)`. Une translation de `(3,−2)` donne ensuite `(2,0)`. La matrice cumulée est le produit `T × R`. Comme le point est une colonne, la rotation agit en premier, à droite du produit.
 
 ## Exemples pour la démonstration
 
@@ -53,4 +71,4 @@ Dans le dernier exemple, en appliquant la rotation avant la translation au même
 
 Le deuxième livrable est attendu le **18 décembre 2026** sous la forme d’un lien vers le dépôt GitHub. Le dépôt doit contenir le code source HTML, CSS et JavaScript, des commentaires sur les calculs matriciels et la documentation. La démonstration doit couvrir les trois cas illustrés ci-dessus.
 
-[Consulter l’énoncé du deuxième livrable](enonce_deuxieme_livrable.pdf)
+[Consulter l’énoncé du deuxième livrable](docs/enonce_deuxieme_livrable.pdf)
