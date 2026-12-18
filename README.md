@@ -17,7 +17,8 @@ Ouvre ensuite `http://localhost:8000` dans le navigateur.
 1. Saisis au moins trois sommets. Le contour suit l’ordre de saisie.
 2. Renseigne le facteur ou le déplacement si nécessaire, puis clique sur une transformation. Elle s’applique immédiatement et rejoint l’historique.
 3. Clique sur d’autres transformations pour les composer. Le repère s’ajuste pour garder les deux formes visibles.
-4. **Revenir à l’original** conserve les sommets et efface les transformations. **Effacer les points** permet de saisir un autre polygone. Ajouter un sommet réinitialise également les transformations.
+4. **Annuler** et **Rétablir** parcourent les étapes. L’étape courante est en gras et les étapes grisées peuvent être rétablies. Si tu appliques une nouvelle transformation après une annulation, elle remplace les étapes qui suivaient.
+5. **Revenir à l’original** conserve les sommets et efface l’historique. **Effacer les points** permet de saisir un autre polygone. Ajouter un sommet réinitialise également les transformations.
 
 ## Structure du projet
 
@@ -25,9 +26,17 @@ Ouvre ensuite `http://localhost:8000` dans le navigateur.
 | --- | --- |
 | `index.html` | Formulaire, canvas et boutons. |
 | `css/style.css` | Mise en page et styles. |
-| `js/app.js` | Gère la saisie, les transformations, l’historique et le cadrage. |
+| `js/app.js` | Lit la saisie, crée les commandes et met l’affichage à jour. |
+| `js/commandes.js` | Définit le contrat des commandes, la commande de transformation et le gestionnaire d’historique. |
+| `js/polygone.js` | Conserve les sommets et applique ou restaure la matrice cumulée. |
 | `js/matrices.js` | Construit les matrices du cours, les multiplie et les applique aux points. |
 | `js/canva.js` | Dessine le repère et les deux polygones. |
+
+## Historique et pattern Command
+
+`app.js` joue le rôle de **Client**. À chaque clic, il crée une `CommandeTransformation` (**ConcreteCommand**) avec la fonction du cours et une copie de ses paramètres. Le `CommandManager` (**Invoker**) utilise le contrat `execute()` et `undo()` et déplace l’étape courante après une action réussie.
+
+Le `Polygone` (**Receiver**) calcule tous les nouveaux sommets avant de modifier son état. La commande mémorise la matrice cumulée précédente pour la restaurer lors d’une annulation, même après une homothétie de rapport zéro. Un rétablissement réexécute la commande avec ses paramètres d’origine.
 
 ## Explication des calculs
 
