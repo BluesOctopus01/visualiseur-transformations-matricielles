@@ -71,9 +71,16 @@
         <section class="carte historique" aria-labelledby="titreHistorique">
           <h2 id="titreHistorique">Historique</h2>
 
-          <p id="transformationsAppliquees" role="status">Aucune transformation</p>
+          <p id="etapeHistorique" role="status">Étape 0 sur 0</p>
+          <ol id="listeHistorique" start="0">
+            <li aria-current="step">Polygone original</li>
+          </ol>
           <p id="messageCalcul" role="status"></p>
-          <button id="reinitialiserTransformations" type="button" disabled>Revenir à l’original</button>
+          <div class="ligne-commandes">
+            <button id="annulerTransformation" type="button" disabled>← Annuler</button>
+            <button id="retablirTransformation" type="button" disabled>Rétablir →</button>
+            <button id="reinitialiserTransformations" type="button" disabled>Revenir à l’original</button>
+          </div>
         </section>
       </aside>
     </main>
