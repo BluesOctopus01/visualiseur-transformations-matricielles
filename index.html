@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visualiseur de transformations matricielles</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <h1>Visualiseur de transformations matricielles</h1>
+
+    <main>
+      <section class="carte graphique" aria-label="Graphique">
+        <div class="barre-graphique">
+          <form id="formXY" class="ligne-commandes" aria-label="Ajouter un sommet">
+            <label for="numX">X</label>
+            <input id="numX" type="number" step="any" required>
+            <label for="numY">Y</label>
+            <input id="numY" type="number" step="any" required>
+            <button id="btnXY" class="action-principale" type="submit">Ajouter</button>
+            <button id="btnReset" type="button" disabled>Effacer les points</button>
+          </form>
+        </div>
+
+        <div class="surface-graphique">
+          <canvas id="plan" width="600" height="400" aria-label="Repère cartésien avec les polygones original et transformé">
+            Le graphique nécessite un navigateur qui prend en charge Canvas.
+          </canvas>
+        </div>
+
+        <div class="pied-graphique">
+          <span class="repere-original">Original</span>
+          <span class="repere-transforme">Transformé</span>
+        </div>
+      </section>
+
+      <aside class="panneau-commandes" aria-label="Commandes de transformation">
+        <section class="carte bloc-transformations">
+          <h2 id="titreTransformations">Transformations</h2>
+
+          <fieldset id="transformations" aria-labelledby="titreTransformations" disabled>
+            <div class="ligne-commandes">
+              <label for="facteur">Facteur k</label>
+              <input id="facteur" type="number" step="any" value="2" required>
+              <button id="echelleX" type="button">Échelle X</button>
+              <button id="echelleY" type="button">Échelle Y</button>
+              <button id="homothetie" type="button">Homothétie</button>
+            </div>
+
+            <div class="ligne-commandes">
+              <label for="translationX">a</label>
+              <input id="translationX" type="number" step="any" value="0" required>
+              <label for="translationY">b</label>
+              <input id="translationY" type="number" step="any" value="0" required>
+              <button id="translation" type="button">Translation</button>
+            </div>
+
+            <div class="ligne-commandes">
+              <button id="symetrieX" type="button">Symétrie axe X</button>
+              <button id="symetrieY" type="button">Symétrie axe Y</button>
+            </div>
+
+            <div class="ligne-commandes">
+              <button id="rotation90" type="button">Rotation 90°</button>
+              <button id="rotation180" type="button">Rotation 180°</button>
+              <button id="rotation270" type="button">Rotation 270°</button>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="carte historique" aria-labelledby="titreHistorique">
+          <h2 id="titreHistorique">Historique</h2>
+
+          <p id="transformationsAppliquees" role="status">Aucune transformation</p>
+          <p id="messageCalcul" role="status"></p>
+          <button id="reinitialiserTransformations" type="button" disabled>Revenir à l’original</button>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
